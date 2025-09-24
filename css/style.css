@@ -1,0 +1,300 @@
+@font-face {
+    font-family: "Ubuntu";
+    src: url(../webfonts/Ubuntu-Regular.ttf);
+}
+
+
+@font-face {
+    font-family: "RobotoCondensed";
+    src: url(../webfonts/RobotoCondensed-VariableFont_wght.ttf);
+}
+
+@font-face {
+    font-family: "OpenSans-Italic";
+    src: url(../webfonts/OpenSans-Italic-VariableFont_wdth\,wght.ttf);
+}
+
+:root {
+    --back-ground: #f1f1f147;
+}
+
+.img-overlay {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    background: rgba(255, 255, 255, 0.8);
+    scale: 0.5;
+    transform: rotatey(180deg);
+    opacity: 0;
+    transition: all 0.5s ease;
+    z-index: 2;
+    overflow: hidden;
+
+    p {
+        text-align: justify;
+        padding: 5px;
+    }
+}
+
+.img-wrapper:hover .img-overlay {
+    scale: 1;
+    opacity: 1;
+    transform: rotatey(360deg);
+}
+
+
+.img-wrapper img {
+    width: 100%;
+}
+
+* {
+    font-family: "OpenSans-Italic", "Arial", sans-serif;
+
+}
+
+
+body {
+    --bs-body-bg: var(--back-ground);
+}
+
+
+
+.productNew {
+
+    position: relative;
+}
+
+.productNew a {
+    text-decoration: none;
+}
+
+.img-wrapper {
+    display: block;
+    width: 100%;
+    border: 1px solid #afafaf;
+    border-bottom: 0;
+    overflow: hidden;
+    text-align: center;
+    aspect-ratio: 45/56;
+    object-fit: contain;
+}
+
+.infoNew {
+    width: 100%;
+    background: #2A3943;
+    color: #fff;
+    position: relative;
+    padding: 40px 10px 20px 10px;
+    text-align: center;
+
+    vertical-align: middle;
+    transform: translateZ(0);
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+    backface-visibility: hidden;
+    transition-property: color, height;
+    transition-duration: 0.3s, 0.4s;
+    transition-timing-function: ease-out;
+    height: 83px;
+}
+
+.infoNew:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    transform: scaleY(0);
+    transform-origin: 50%;
+    transition: transform 0.3s ease-out;
+}
+
+.infoNew:after {
+    visibility: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    content: "";
+    border-style: solid;
+    transition-duration: 0.3s;
+    transition-property: transform;
+    left: calc(50% - 11px);
+    bottom: 0;
+    border-width: 10px 10px 0 10px;
+    border-color: black transparent transparent transparent;
+}
+
+.productNew:hover .infoNew {
+    height: 40px;
+}
+
+.productNew:hover .infoNew:before {
+    transform: scaleY(0.7);
+}
+
+.productNew:hover .infoNew:after {
+    visibility: visible;
+    transform: translateY(10px);
+}
+
+.titleNew {
+    transition: transform 0.3s ease-out;
+    font-family: "RobotoCondensed";
+    font-size: large;
+
+}
+
+.titleNew a {
+    color: inherit;
+}
+
+.productNew:hover .titleNew {
+    transform: translateY(-18px);
+    font-weight: bold;
+    color: #000;
+}
+
+.priceNew {
+    background: #e32d2c;
+    position: absolute;
+    font-size: 1.3em;
+    padding: 4px 13px;
+    top: -15px;
+    right: 10px;
+}
+
+.priceNew.sale {
+    background: #00ba2f;
+}
+
+.priceNew.old {
+    font-size: 0.95em;
+    padding: 4px 6px;
+    text-decoration: line-through;
+    top: -43px;
+}
+
+.actions-wrapperNew {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-around;
+    visibility: hidden;
+}
+
+.actions-wrapperNew * {
+    width: 50%;
+    padding: 2px 0;
+    text-align: center;
+    color: #191919;
+    font-size: 0.95em;
+    font-weight: bold;
+}
+
+.actions-wrapperNew *:before {
+    font-family: "FontAwesome";
+    margin-right: 8px;
+}
+
+.wishlistNew {
+    border-right: 1px solid #afafaf;
+}
+
+.wishlistNew:hover {
+
+    color: #0a75b9;
+}
+
+.wishlistNew:before {
+    content: "\f044";
+}
+
+.cartNew:hover {
+    color: #e32d2c;
+}
+
+.cartNew:before {
+    content: "\f1f8";
+}
+
+.productNew:hover .actions-wrapperNew * {
+    visibility: visible;
+}
+
+
+.actions-wrapperNew button {
+    background-color: #fff;
+    border: 0;
+}
+
+
+.b-badge {
+    top: 2%;
+    left: 2%;
+    font-family: "Ubuntu";
+}
+
+
+.main-wordinScreen {
+
+
+    background-image: linear-gradient(to right, #56ccf2 30%, #2f80ed 70%);
+
+    color: transparent;
+
+    background-clip: text;
+
+}
+
+
+
+
+
+#addBtn {
+    box-shadow: 5px 5px 6px 0px rgba(0, 0, 0, 0.2);
+}
+
+#addBtn:active {
+    transform: scale(0.9);
+}
+
+
+
+#updateBtn {
+    box-shadow: 5px 5px 6px 0px rgba(0, 0, 0, 0.2);
+}
+
+#updateBtn:active {
+    transform: scale(0.9);
+}
+
+
+
+
+@media (min-width: 576px) {
+  
+ .w-s-30{
+  width: 30% !important;
+
+}
+    
+}
+
+@media (min-width: 768px) {
+    .w-m-25 {
+    width: 25% !important;
+
+  }
+}
+
+
+@media (min-width: 992px) {
+   .w-lg-20 {
+    width: 20% !important;
+
+  }
+
+}

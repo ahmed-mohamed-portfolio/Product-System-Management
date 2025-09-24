@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Products</title>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Products" />
+    <meta name="keyword" content="Products" />
+    <meta name="author" content="Ahmed Saleh" />
+
+
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="css/all.min.css"> <!-- offilne font-awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" /> <!-- online font-awesome -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+
+    <!-- Product System Management -->
+    <section class="py-5 ">
+
+        <div class="container  w-75 ">
+            <h2 class="text-center py-4 fw-bold main-wordinScreen">Product System Management</h2>
+            <div class="form-floating mb-3">
+                <input oninput="validationFormInputs(this)" type="text" class="form-control" id="ProductName"
+                    placeholder="Product Name" />
+                <span class="text-danger d-none"> Product name must be 3–15 characters long and can include letters,
+                    numbers, spaces, underscores, or hyphens.</span>
+                <label for="ProductName">Product Name</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input oninput="validationFormInputs(this)" type="text" class="form-control" id="ProductPrice"
+                    placeholder="Product Price" />
+                <span class="text-danger d-none"> Please enter an integer between 6000 and 60,000 (no leading zeros).
+                </span>
+                <label for="ProductPrice">Product Price</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input oninput="validationFormInputs(this)" list="datalist" type="text" class="form-control"
+                    id="ProductCategory" placeholder="Product Category" />
+                <span class="text-danger d-none"> Value must be exactly one of the following: Phones, Screens, AirPods,
+                    or Watches. </span>
+                <label for="ProductCategory">Product Category</label>
+
+                <datalist id="datalist">
+                    <option value="Phones"></option>
+                    <option value="Screens"></option>
+                    <option value="AirPods"></option>
+                    <option value="Watches"></option>
+                </datalist>
+
+            </div>
+
+            <div class="form-floating mb-3">
+                <input oninput="validationFormInputs(this)" type="file" class="form-control" id="ProductImage"
+                    placeholder="Product Image" />
+                <span class="text-danger d-none"> Oops! That doesn’t look like a valid image. Try uploading a different
+                    one</span>
+                <label for="ProductImage">Product Image</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <textarea oninput="validationFormInputs(this)" class="form-control" id="ProductDescription"
+                    placeholder="Product Description"></textarea>
+                <span class="text-danger d-none"> Oops! Your description is a bit too long. Try to keep it under 250
+                    characters </span>
+                <label for="ProductDescription">Product Description</label>
+            </div>
+
+            <button type="button" onclick="AddProduct()" class="btn btn-info w-50 w-s-30 w-m-25 w-lg-20  fw-bold" id="addBtn">Add
+                Product</button>
+            <button type="button" onclick="updateProduct()" class="updateBtn btn btn-outline-info w-50 w-s-30 w-m-25 w-lg-20 d-none fw-bold"
+                id="updateBtn">Update Product</button>
+
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- search -->
+    <section class="py-5 ">
+        <div class="container  w-10 ">
+            <div class="form-floating mb-3">
+                <!-- oninput -- use when i write  word function searchByProductName work -->
+                <input oninput="searchByProductName(this)" type="text" class="form-control" id="ProductSearch"
+                    placeholder="Product Search" />
+                <label for="ProductSearch">Product Search</label>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- products -->
+    <section>
+        <div class="container">
+            <p id="noData" class="d-none text-bg-danger text-center mb-5"> No Products Found </p>
+            <div class="row g-3 d-flex" id="productList">
+                <!-- fill by js using id -->
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
